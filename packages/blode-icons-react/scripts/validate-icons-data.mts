@@ -29,12 +29,9 @@ function loadCategories(): Set<string> {
   const file = path.join(DATA_DIR, "_categories.json");
   const parsed: unknown = JSON.parse(fs.readFileSync(file, "utf-8"));
   const categories = isRecord(parsed) ? parsed.categories : undefined;
-  if (
-    !(
-      Array.isArray(categories) &&
-      categories.every((c) => typeof c === "string")
-    )
-  ) {
+  const isStringArray =
+    Array.isArray(categories) && categories.every((c) => typeof c === "string");
+  if (!isStringArray) {
     throw new Error(`${file}: "categories" must be an array of strings.`);
   }
   return new Set(categories);

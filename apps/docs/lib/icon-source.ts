@@ -26,27 +26,49 @@ export const isValidIconName = (iconName: string) =>
  *
  * The grid renders 120 cells at a time. Fetching each icon separately meant
  * 120 round-trips per batch, so the grid stayed blank until they finished.
- * Returns the slugs it found; a missing icon is simply absent from the map.
+ * Requests are split under the API's 200-name cap, and one failed chunk does
+ * not discard the others. A missing icon is simply absent from `markup`.
  */
-export const loadIconSvgBatch = async (
-  iconNames: string[]
-): Promise<Record<string, string>> => {
-  const valid = iconNames.filter(isValidIconName);
+export const SVG_BATCH_LIMIT = 100;
 
-  if (valid.length === 0) {
-    return {};
-  }
+export interface IconSvgBatch {
+  /** Names whose request failed; worth retrying. A name the server simply does not have is not listed. */
+  failed: string[];
+  markup: Record<string, string>;
+}
 
+const fetchSvgChunk = async (names: string[]) => {
   const response = await fetch(
-    asset(`/api/icons/svg?names=${valid.map(encodeURIComponent).join(",")}`),
+    asset(`/api/icons/svg?names=${names.map(encodeURIComponent).join(",")}`),
     { cache: "force-cache" }
   );
 
   if (!response.ok) {
-    return {};
+    throw new Error(`Icon batch failed with ${response.status}`);
   }
 
   return (await response.json()) as Record<string, string>;
+};
+
+export const loadIconSvgBatch = async (
+  iconNames: string[]
+): Promise<IconSvgBatch> => {
+  const valid = iconNames.filter(isValidIconName);
+  const chunks: string[][] = [];
+  for (let index = 0; index < valid.length; index += SVG_BATCH_LIMIT) {
+    chunks.push(valid.slice(index, index + SVG_BATCH_LIMIT));
+  }
+
+  const results = await Promise.allSettled(chunks.map(fetchSvgChunk));
+  const batch: IconSvgBatch = { failed: [], markup: {} };
+  for (const [index, result] of results.entries()) {
+    if (result.status === "fulfilled") {
+      Object.assign(batch.markup, result.value);
+    } else {
+      batch.failed.push(...chunks[index]);
+    }
+  }
+  return batch;
 };
 
 export const loadIconSource = async ({

@@ -325,8 +325,8 @@ export function IconPanelFromUrl({
     loadIconSvgBatch([slug])
       // oxlint-disable-next-line promise/always-return -- the callback only sets state
       .then((batch) => {
-        if (active && batch[slug]) {
-          setFetched({ markup: batch[slug], slug });
+        if (active && batch.markup[slug]) {
+          setFetched({ markup: batch.markup[slug], slug });
         }
       })
       .catch(() => {

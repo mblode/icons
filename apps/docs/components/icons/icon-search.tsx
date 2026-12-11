@@ -33,6 +33,9 @@ const COPY_KIND_LABEL: Record<IconCopyKind, string> = {
 // Module-level cache so toggling style / re-searching never re-fetches an SVG.
 const svgCache = new Map<string, string>();
 
+// Slugs a successful response did not contain. Asking again cannot change that.
+const unavailableSlugs = new Set<string>();
+
 const docBySlug = new Map(getAllSearchDocs().map((doc) => [doc.slug, doc]));
 
 // Below three characters a query is still a prefix being typed, and the
@@ -315,12 +318,18 @@ export const IconSearch = ({
     return new Map(svgCache);
   });
 
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [retryToken, setRetryToken] = useState(0);
+
   // One request per batch, not one per icon.
   useEffect(() => {
-    const missing = visibleSlugs.filter((slug) => !svgCache.has(slug));
+    const missing = visibleSlugs.filter(
+      (slug) => !(svgCache.has(slug) || unavailableSlugs.has(slug))
+    );
     if (missing.length === 0) {
       // Style toggles and searches surface slugs already cached from an earlier
       // batch, so publish those without going to the network.
+      setLoadFailed(false);
       setMarkupBySlug((current) =>
         visibleSlugs.every((slug) => current.has(slug))
           ? current
@@ -336,19 +345,29 @@ export const IconSearch = ({
         if (!active) {
           return;
         }
-        for (const [slug, markup] of Object.entries(batch)) {
+        for (const [slug, markup] of Object.entries(batch.markup)) {
           svgCache.set(slug, markup);
         }
+        const failed = new Set(batch.failed);
+        for (const slug of missing) {
+          if (!(svgCache.has(slug) || failed.has(slug))) {
+            unavailableSlugs.add(slug);
+          }
+        }
+        setLoadFailed(failed.size > 0);
         setMarkupBySlug(new Map(svgCache));
       } catch {
-        // A failed batch leaves placeholders; the next scroll or search retries.
+        if (active) {
+          setLoadFailed(true);
+        }
       }
     })();
 
     return () => {
       active = false;
     };
-  }, [visibleSlugs]);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- retryToken re-runs the load on demand
+  }, [visibleSlugs, retryToken]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -447,6 +466,21 @@ export const IconSearch = ({
               ? "Looking for icons by meaning..."
               : `No icons match "${searchQuery.trim()}".`}
           </p>
+        ) : null}
+        {loadFailed ? (
+          <div
+            className="flex items-center justify-center gap-3 py-6 text-sm text-muted-foreground"
+            role="alert"
+          >
+            Some icons did not load.
+            <button
+              className="rounded-full border px-3 py-1 text-foreground hover:bg-muted"
+              onClick={() => setRetryToken((token) => token + 1)}
+              type="button"
+            >
+              Retry
+            </button>
+          </div>
         ) : null}
         {visibleCount < filteredIcons.length ? (
           <div aria-hidden className="h-px w-full" ref={sentinelRef} />

@@ -43,6 +43,7 @@ const docBySlug = new Map(getAllSearchDocs().map((doc) => [doc.slug, doc]));
 // rather than one per keystroke; each request spends model tokens.
 const SEMANTIC_MIN_LENGTH = 3;
 const SEMANTIC_DEBOUNCE_MS = 350;
+const EMPTY_SLUGS: string[] = [];
 
 /**
  * Icons that match the query by meaning, from `/api/icons/semantic`. Lowercased
@@ -88,7 +89,7 @@ const useSemanticMatches = (query: string) => {
   const current = eligible && settled.query === normalized;
   return {
     pending: eligible && !current,
-    slugs: current ? settled.slugs : [],
+    slugs: current ? settled.slugs : EMPTY_SLUGS,
   };
 };
 
@@ -300,7 +301,10 @@ export const IconSearch = ({
     return () => observer.disconnect();
   }, [visibleCount, filteredIcons.length]);
 
-  const visibleIcons = filteredIcons.slice(0, visibleCount);
+  const visibleIcons = useMemo(
+    () => filteredIcons.slice(0, visibleCount),
+    [filteredIcons, visibleCount]
+  );
 
   const visibleSlugs = useMemo(
     () => visibleIcons.map((doc) => resolveVariant(doc, iconStyle).slug),
@@ -331,7 +335,7 @@ export const IconSearch = ({
       // batch, so publish those without going to the network.
       setLoadFailed(false);
       setMarkupBySlug((current) =>
-        visibleSlugs.every((slug) => current.has(slug))
+        visibleSlugs.every((slug) => current.has(slug) || unavailableSlugs.has(slug))
           ? current
           : new Map(svgCache)
       );

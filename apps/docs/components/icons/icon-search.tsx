@@ -335,7 +335,9 @@ export const IconSearch = ({
       // batch, so publish those without going to the network.
       setLoadFailed(false);
       setMarkupBySlug((current) =>
-        visibleSlugs.every((slug) => current.has(slug) || unavailableSlugs.has(slug))
+        visibleSlugs.every(
+          (slug) => current.has(slug) || unavailableSlugs.has(slug)
+        )
           ? current
           : new Map(svgCache)
       );

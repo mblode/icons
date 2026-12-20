@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Create release PR or publish
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2; supports Changesets CLI v3
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.1.2; supports Changesets CLI v3
         with:
           publish-script: npm run release
           github-token: ${{ secrets.GITHUB_TOKEN }}

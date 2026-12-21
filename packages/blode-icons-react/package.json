@@ -1,14 +1,18 @@
 {
   "name": "blode-icons-react",
   "version": "1.0.1",
-  "description": "Blode icons for React, with verified Lucide-compatible names and props",
+  "description": "React icon library: 4,000+ SVG icons in outline and solid styles, with Lucide-compatible props and 579 Lucide-compatible names",
   "keywords": [
     "blode",
     "component",
+    "filled-icons",
+    "icon-library",
     "icons",
     "lucide",
     "lucide-react",
+    "outline-icons",
     "react",
+    "solid-icons",
     "svg",
     "ui"
   ],

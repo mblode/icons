@@ -2,9 +2,9 @@
 
 # [Blode Icons](https://blode.co/icons)
 
-**4,193 icons for React in matched outline and filled pairs, with [Lucide](https://lucide.dev)-compatible props**
+**React icon library: 4,000+ SVG icons in outline and solid styles, with [Lucide](https://lucide.dev)-compatible props and names**
 
-Import one icon by name, or load any of them on demand at runtime.
+Import one icon by name, or load any of them on demand at runtime. 579 Lucide names work as they are, so many `lucide-react` imports only need a new path.
 
 <p align="center">
   <a href="https://www.npmjs.com/package/blode-icons-react">
@@ -60,6 +60,21 @@ import ChevronDownIcon from "blode-icons-react/icons/chevron-down";
 <DynamicIcon name="SearchIcon" size={24} />;
 ```
 
+## Switching from lucide-react
+
+Change the import path:
+
+```diff
+- import { Search, Star } from "lucide-react";
++ import { Search, Star, StarFilled } from "blode-icons-react";
+```
+
+`size`, `color`, `strokeWidth` and `absoluteStrokeWidth` keep their names and defaults, and `LucideProps` and `LucideIcon` are exported as types. 579 Lucide names resolve, and 549 of those also have a solid version under the same name plus `Filled`.
+
+It is not a full drop-in. 569 of the 2,521 icon names in `lucide-react` 1.94.0 import as they are (checked 21 December 2026). The rest are left out, so a missing name fails at build time instead of rendering the wrong icon. For those, [search the set](https://blode.co/icons) for the closest Blode icon.
+
+[When to use this, and when to use Lucide](https://blode.co/icons/installation#blode-or-lucide)
+
 ## Props
 
 Every icon forwards its ref and accepts any SVG attribute, plus these three.
@@ -72,8 +87,7 @@ Every icon forwards its ref and accepts any SVG attribute, plus these three.
 
 ## Notes
 
-- Common icons are also exported under their `lucide-react` names, so `ChevronDown` and `Search` resolve without the suffix.
-- `LucideProps` and `LucideIcon` are exported, and match the `lucide-react` types of the same name.
+- Solid icons are separate components: `StarIcon` is the outline, `StarFilledIcon` is the solid.
 - Every icon is generated from SVGO-optimised source, so nothing arrives with editor cruft in it.
 - Part of [Blode](https://blode.co).
 

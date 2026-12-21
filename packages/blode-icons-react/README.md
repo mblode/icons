@@ -1,5 +1,5 @@
 <h3 align="center">blode-icons-react</h3>
-<p align="center">4,193 icons for React, with Lucide-compatible names and props.</p>
+<p align="center">React icon library: 4,000+ SVG icons in outline and solid styles, with Lucide-compatible props and names.</p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/blode-icons-react"><img alt="npm version" src="https://img.shields.io/npm/v/blode-icons-react"></a>
@@ -8,13 +8,12 @@
 
 ## Highlights
 
+- **Outline and solid:** the solid version of `StarIcon` is `StarFilledIcon`
 - **Lucide-style aliases:** 579 Lucide names (canonical + historical aliases) import straight from this package
 - **Verified, not guessed:** every alias is checked by rendering both icons and comparing them, so a Lucide name never resolves to an unrelated drawing
 - **Tree-shakeable:** only ship the icons you use
 - **Dynamic imports:** load icons by name at runtime
 - **Lucide-compatible props:** `size`, `color`, `strokeWidth`, and `absoluteStrokeWidth`
-
-Blode is its own icon set rather than a Lucide clone, so it is not a full drop-in replacement: Lucide names without a genuine Blode counterpart are deliberately not exported, and fail at build time instead of silently rendering the wrong icon. Run `npm run verify:lucide-mapping` to see the score behind any pair.
 
 ## Install
 
@@ -60,6 +59,23 @@ import { DynamicIcon } from "blode-icons-react/dynamic";
 
 <DynamicIcon name="AirplaneIcon" size={24} />;
 ```
+
+## Switching from lucide-react
+
+Change the import path:
+
+```diff
+- import { Search, Star } from "lucide-react";
++ import { Search, Star, StarFilled } from "blode-icons-react";
+```
+
+`size`, `color`, `strokeWidth` and `absoluteStrokeWidth` keep their names and defaults, and `LucideProps` and `LucideIcon` are exported as types. 579 Lucide names resolve, and 549 of those also have a solid version under the same name plus `Filled`.
+
+It is not a full drop-in. 569 of the 2,521 icon names in `lucide-react` 1.94.0 import as they are (checked 21 December 2026). The rest are left out, so a missing name fails at build time instead of rendering the wrong icon. For those, [search the set](https://blode.co/icons) for the closest Blode icon.
+
+[When to use this, and when to use Lucide](https://blode.co/icons/installation#blode-or-lucide)
+
+Run `npm run verify:lucide-mapping` in the repo to see the score behind any pair.
 
 ## Props
 

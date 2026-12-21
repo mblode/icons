@@ -1,6 +1,6 @@
 # Blode Icons — full agent guide
 
-> Beautifully crafted SVG icons for React — MIT licensed, tree-shakeable, with 579 verified Lucide-compatible names.
+> Open-source React icon library: 4,000+ SVG icons in outline and solid styles, with Lucide-compatible props and 579 Lucide-compatible names. MIT licensed and tree-shakeable.
 
 ## Overview
 

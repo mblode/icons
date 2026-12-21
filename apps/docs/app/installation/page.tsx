@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/config";
 import { pageMetadata } from "@/lib/seo";
 
 const description =
-  "Install blode-icons-react, drop icons into your UI, and point your agent at Blode via MCP.";
+  "Install blode-icons-react, use outline and solid icons in React, switch from lucide-react, and see when Lucide is the better choice.";
 
 const title = "Install";
 

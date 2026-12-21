@@ -29,7 +29,7 @@ export function Example() {
 
 ### Lucide-compatible aliases
 
-Use aliases without the `Icon` suffix for Lucide drop-in replacement. The package maps the full Lucide export surface (canonical names and historical aliases such as `AlertCircle`):
+579 Lucide names (canonical names and historical aliases such as `AlertCircle`) are exported without the `Icon` suffix. This is a subset, not a full drop-in replacement: a Lucide name with no real Blode match is not exported.
 
 ```tsx
 import { ChevronDown, Search, Plus, AlertCircle } from "blode-icons-react";

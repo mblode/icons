@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-import { basePath, siteUrl } from "@/lib/config";
+import { basePath, siteDescription, siteUrl } from "@/lib/config";
 
 export const config = {
   matcher: ["/", "/installation"],
@@ -10,13 +10,12 @@ export const config = {
 const MARKDOWN_PAGES: Record<string, string> = {
   "/": `# Blode Icons
 
-A beautifully crafted icon library. Open source.
+${siteDescription}
 
 ## Overview
 
-Blode Icons is a collection of SVG icons distributed as a React component
-library. Every icon ships as a tree-shakeable React component with both
-outline and filled variants.
+Every icon is a tree-shakeable React component. Most have both an outline and
+a solid version: \`StarIcon\` and \`StarFilledIcon\`.
 
 - Site: ${siteUrl}
 - Source: https://github.com/mblode/icons
@@ -58,6 +57,8 @@ Each icon is retrievable directly as SVG or TSX:
 `,
   "/installation": `# Install
 
+${siteDescription}
+
 \`\`\`bash
 npm install blode-icons-react
 \`\`\`
@@ -72,6 +73,25 @@ import { SearchIcon, Search } from "blode-icons-react";
 \`\`\`
 
 Props match lucide-react: \`size\`, \`color\`, \`strokeWidth\`, \`absoluteStrokeWidth\`.
+
+To switch from lucide-react, change the import path to \`blode-icons-react\`.
+579 Lucide names resolve. A name without a real Blode match fails at build time.
+
+## When to use this, and when to use Lucide
+
+Checked against Lucide's docs and \`lucide-react\` 1.94.0 on 21 December 2026.
+
+Use Blode Icons when:
+
+- You need a solid style. Blode draws solid icons as their own components. Lucide's docs say fills are officially not supported, though setting \`fill\` works on certain icons.
+- You want an outline and a solid for the same icon, such as a selected and unselected tab.
+
+Use Lucide when:
+
+- You are not on React. Lucide has official packages for Vue, Svelte, Solid, Angular, React Native and others. Blode Icons only ships a React package.
+- You already use a wide range of Lucide icons. 569 of its 2,521 names import from Blode, so the rest need a replacement picked by hand.
+- You rely on \`LucideProvider\` for global size, colour and stroke. Blode Icons has no equivalent.
+- You want a set maintained by a large community, with an open process for requesting icons.
 
 ## Agents
 

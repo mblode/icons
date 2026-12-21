@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/code-block";
 import { CopyPromptButton } from "@/components/copy-prompt-button";
 import { InstallTabs } from "@/components/install-tabs";
-import { asset } from "@/lib/config";
+import { asset, basePath } from "@/lib/config";
 
 const USAGE_EXAMPLE = `import { SearchIcon, Search } from "blode-icons-react";
 
@@ -15,6 +15,12 @@ export function Example() {
     </>
   );
 }`;
+
+const SWITCH_EXAMPLE = `// Before
+import { Search, Star } from "lucide-react";
+
+// After
+import { Search, Star, StarFilled } from "blode-icons-react";`;
 
 const MCP_EXAMPLE = `{
   "mcpServers": {
@@ -76,7 +82,9 @@ export function GettingStarted() {
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Install</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              MIT-licensed React icons. Lucide-compatible names and props.
+              A React icon library with 4,000+ icons in outline and solid
+              styles, Lucide-compatible props and 579 Lucide-compatible names.
+              MIT licensed.
             </p>
           </div>
           <CopyPromptButton prompt={AGENT_PROMPT} />
@@ -104,7 +112,24 @@ export function GettingStarted() {
             </p>
           </Step>
 
-          <Step n={3} title="Point your agent at Blode">
+          <Step n={3} title="Switch from lucide-react">
+            <p>
+              Change the import path. Add{" "}
+              <code className="text-foreground">Filled</code> to a name for the
+              solid version. TypeScript flags any Lucide name Blode doesn’t
+              have, and{" "}
+              <a
+                className="text-foreground underline underline-offset-2"
+                href={basePath}
+              >
+                search
+              </a>{" "}
+              finds the closest icon.
+            </p>
+            <CodeBlock code={SWITCH_EXAMPLE} />
+          </Step>
+
+          <Step n={4} title="Point your agent at Blode">
             <p>
               Paste this into Cursor, Claude Code, or any MCP client. Then{" "}
               <code className="text-foreground">search_icons</code> →{" "}
@@ -127,6 +152,83 @@ export function GettingStarted() {
             </p>
           </Step>
         </div>
+
+        <section
+          className="mt-10 scroll-mt-8 border-t pt-8"
+          id="blode-or-lucide"
+        >
+          <h2 className="text-base font-medium">
+            When to use this, and when to use Lucide
+          </h2>
+          <div className="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Checked against{" "}
+              <a
+                className="text-foreground underline underline-offset-2"
+                href="https://lucide.dev/guide/react"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Lucide’s docs
+              </a>{" "}
+              and <code className="text-foreground">lucide-react</code> 1.94.0
+              on 21 December 2026.
+            </p>
+            <h3 className="font-medium text-foreground">
+              Use Blode Icons when
+            </h3>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>
+                You need a solid style. Blode draws solid icons as their own
+                components. Lucide’s docs say{" "}
+                <a
+                  className="text-foreground underline underline-offset-2"
+                  href="https://lucide.dev/guide/react/advanced/filled-icons"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  fills are officially not supported
+                </a>
+                , though setting <code className="text-foreground">fill</code>{" "}
+                works on certain icons.
+              </li>
+              <li>
+                You want an outline and a solid for the same icon, such as a
+                selected and unselected tab.
+              </li>
+            </ul>
+            <h3 className="font-medium text-foreground">Use Lucide when</h3>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>
+                You are not on React. Lucide has{" "}
+                <a
+                  className="text-foreground underline underline-offset-2"
+                  href="https://lucide.dev/packages"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  official packages
+                </a>{" "}
+                for Vue, Svelte, Solid, Angular, React Native and others. Blode
+                Icons only ships a React package.
+              </li>
+              <li>
+                You already use a wide range of Lucide icons. 569 of its 2,521
+                names import from Blode, so the rest need a replacement picked
+                by hand.
+              </li>
+              <li>
+                You rely on{" "}
+                <code className="text-foreground">LucideProvider</code> for
+                global size, colour and stroke. Blode Icons has no equivalent.
+              </li>
+              <li>
+                You want a set maintained by a large community, with an open
+                process for requesting icons.
+              </li>
+            </ul>
+          </div>
+        </section>
       </div>
     </section>
   );

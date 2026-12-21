@@ -4,7 +4,8 @@ import { Geist_Mono, Inter } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { siteUrl } from "@/lib/config";
+import { siteDescription, siteUrl } from "@/lib/config";
+import { sharedOpenGraph, sharedTwitter } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -31,10 +32,7 @@ export const viewport: Viewport = {
 
 // Rule 8: `Product: what it does`, under 60 characters, and no em dash. The
 // repo-wide em-dash ban was being applied to prose and skipped in metadata.
-const siteTitle = "Blode Icons: open-source SVG icon library for React";
-
-const siteDescription =
-  "A free, open-source SVG icon library with 4,000+ outline and solid icons. Search, copy, and drop them into React with a Lucide-compatible package.";
+const siteTitle = "Blode Icons: React icon library, outline and solid";
 
 export const metadata: Metadata = {
   alternates: {
@@ -48,11 +46,8 @@ export const metadata: Metadata = {
   description: siteDescription,
   metadataBase: new URL(siteUrl),
   openGraph: {
+    ...sharedOpenGraph,
     description: siteDescription,
-    locale: "en_US",
-    // Rule 9: every blode.co path is one site. The product name is already in
-    // og:title, so this is the only slot left to say who made the thing.
-    siteName: "Matthew Blode",
     title: siteTitle,
     type: "website",
     // Never set `openGraph.url` here. It is not per-page, so every route
@@ -83,8 +78,7 @@ export const metadata: Metadata = {
     template: "%s | Blode Icons",
   },
   twitter: {
-    card: "summary_large_image",
-    creator: "@mattblode",
+    ...sharedTwitter,
     description: siteDescription,
     title: siteTitle,
   },

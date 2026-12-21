@@ -1,4 +1,4 @@
-import { siteConfig, siteUrl } from "@/lib/config";
+import { siteConfig, siteDescription, siteUrl } from "@/lib/config";
 
 /**
  * Structured data for this zone. The contract lives in
@@ -20,8 +20,6 @@ const webPageId = `${siteUrl}/#webpage`;
 const breadcrumbId = `${siteUrl}/#breadcrumb`;
 
 const name = "Blode Icons";
-const description =
-  "A free, open-source SVG icon library with 4,000+ outline and solid icons. Search, copy, and drop them into React with a Lucide-compatible package.";
 
 /** Emitted on the zone root only, where the WebPage and breadcrumb are true. */
 export const zoneRootJsonLd = {
@@ -32,7 +30,7 @@ export const zoneRootJsonLd = {
       "@type": "WebPage",
       about: { "@id": softwareId },
       breadcrumb: { "@id": breadcrumbId },
-      description,
+      description: siteDescription,
       inLanguage: "en-US",
       isPartOf: { "@id": websiteId },
       name,
@@ -43,7 +41,7 @@ export const zoneRootJsonLd = {
       "@type": "SoftwareSourceCode",
       author: { "@id": personId },
       codeRepository: siteConfig.links.github,
-      description,
+      description: siteDescription,
       name,
       programmingLanguage: "TypeScript",
       publisher: { "@id": orgId },

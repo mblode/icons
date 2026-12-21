@@ -17,6 +17,9 @@ export const iconHref = (slug: string) =>
 
 export const siteUrl = `https://blode.co${basePath}`;
 
+export const siteDescription =
+  "Open-source React icon library: 4,000+ SVG icons in outline and solid styles, with Lucide-compatible props and 579 Lucide-compatible names.";
+
 export const siteConfig = {
   links: {
     author: "https://blode.co",

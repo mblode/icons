@@ -1,6 +1,6 @@
 # Blode Icons
 
-> MIT-licensed React icons with verified Lucide-compatible names. Search and fetch via MCP.
+> Open-source React icon library: 4,000+ SVG icons in outline and solid styles, with Lucide-compatible props and 579 Lucide-compatible names. MIT licensed. Search and fetch via MCP.
 
 ## Install
 
@@ -20,6 +20,10 @@ import { SearchIcon, Search } from "blode-icons-react";
 <SearchIcon size={24} />
 <Search size={20} strokeWidth={1.5} />
 ```
+
+## Switching from lucide-react
+
+Change the import path from `lucide-react` to `blode-icons-react`. Not a full drop-in: 569 of the 2,521 icon names in `lucide-react` 1.94.0 resolve (checked 21 December 2026), and a missing name fails at build time. Solid icons add `Filled`, as in `StarFilled`. Tradeoffs: https://blode.co/icons/installation#blode-or-lucide
 
 ## Agents
 

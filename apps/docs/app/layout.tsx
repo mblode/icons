@@ -5,6 +5,7 @@ import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteUrl } from "@/lib/config";
+import { sharedOpenGraph, sharedTwitter } from "@/lib/seo";
 
 import "./globals.css";
 
@@ -48,11 +49,8 @@ export const metadata: Metadata = {
   description: siteDescription,
   metadataBase: new URL(siteUrl),
   openGraph: {
+    ...sharedOpenGraph,
     description: siteDescription,
-    locale: "en_US",
-    // Rule 9: every blode.co path is one site. The product name is already in
-    // og:title, so this is the only slot left to say who made the thing.
-    siteName: "Matthew Blode",
     title: siteTitle,
     type: "website",
     // Never set `openGraph.url` here. It is not per-page, so every route
@@ -83,8 +81,7 @@ export const metadata: Metadata = {
     template: "%s | Blode Icons",
   },
   twitter: {
-    card: "summary_large_image",
-    creator: "@mattblode",
+    ...sharedTwitter,
     description: siteDescription,
     title: siteTitle,
   },

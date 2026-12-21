@@ -3,33 +3,17 @@ import type { ReactNode } from "react";
 
 import { CodeBlock } from "@/components/code-block";
 import { asset, iconHref, siteUrl } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
 const description =
   "The house spec behind Blode Icons: a 24x24 grid, a 2px base stroke, named optical thinning tiers, cohorts that share a bounding box, and how to add an icon.";
 const title = "Philosophy";
-const pageUrl = `${siteUrl}/philosophy`;
 
-export const metadata: Metadata = {
-  alternates: { canonical: pageUrl },
+export const metadata: Metadata = pageMetadata({
   description,
-  openGraph: {
-    description,
-    images: [{ url: "/opengraph-image" }],
-    locale: "en_US",
-    siteName: "Matthew Blode",
-    title,
-    type: "article",
-    url: pageUrl,
-  },
   title,
-  twitter: {
-    card: "summary_large_image",
-    creator: "@mattblode",
-    description,
-    images: ["/opengraph-image"],
-    title,
-  },
-};
+  url: `${siteUrl}/philosophy`,
+});
 
 const ADD_ICON_STEPS = `# 1. Draw it. 24x24 viewBox, 2px stroke, stroke="currentColor".
 #    Save as packages/blode-icons-react/icons-svg/<slug>.svg

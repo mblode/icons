@@ -5,33 +5,17 @@ import { asset, iconHref, siteUrl } from "@/lib/config";
 import { getConceptsTable } from "@/lib/icon-concepts";
 import { getIconSvgs } from "@/lib/icon-detail";
 import { getIconDisplayName } from "@/lib/icon-search";
+import { pageMetadata } from "@/lib/seo";
 
 const description =
   "One idea, one icon. The concepts table names the canonical Blode icon for each concept, so a set never grows two answers to the same question.";
 const title = "Concepts";
-const pageUrl = `${siteUrl}/concepts`;
 
-export const metadata: Metadata = {
-  alternates: { canonical: pageUrl },
+export const metadata: Metadata = pageMetadata({
   description,
-  openGraph: {
-    description,
-    images: [{ url: "/opengraph-image" }],
-    locale: "en_US",
-    siteName: "Matthew Blode",
-    title,
-    type: "article",
-    url: pageUrl,
-  },
   title,
-  twitter: {
-    card: "summary_large_image",
-    creator: "@mattblode",
-    description,
-    images: ["/opengraph-image"],
-    title,
-  },
-};
+  url: `${siteUrl}/concepts`,
+});
 
 export default async function ConceptsPage() {
   const { concepts, present, unresolved } = await getConceptsTable();

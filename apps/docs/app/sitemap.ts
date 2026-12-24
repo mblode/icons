@@ -33,9 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       url: `${siteUrl}/concepts`,
     },
-    // No icon URLs. An icon is a panel over the grid (`?icon=slug`), and
-    // the old `/{slug}` pages now 308 there; listing either would hand
-    // crawlers 2,000 redirects or 2,000 variants of the root.
+    // No icon URLs. The blode-co app serves the icon pages and lists them in
+    // its own sitemap at `/icons/sitemap.xml`.
     // No `/llms.txt` here. A sitemap lists indexable HTML pages, and that route
     // is plain text: no title, no canonical, no description, no OG. Listing it
     // only gave crawlers a page-shaped thing that fails every page check.

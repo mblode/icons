@@ -111,10 +111,10 @@ const IconCell = ({
     <div>
       <div className="group relative h-[104px] overflow-hidden rounded-xl border border-border [contain-intrinsic-size:104px] [content-visibility:auto]">
         {/*
-          The glyph links to the grid with this icon's panel open. A plain
-          click opens it in place with a shallow URL update; a modified click
-          still gets a real href, so a new tab lands on the same panel. The
-          copy buttons sit on top, so a click on one never falls through.
+          The glyph links to the icon's own page. A plain click opens the panel
+          in place with a shallow URL update; a modified click or a crawler
+          follows the href to the page. The copy buttons sit on top, so a click
+          on one never falls through.
           Raw anchor rather than next/link: the grid can hold 2,000 cells, and
           prefetching every visible one is a request storm.
         */}

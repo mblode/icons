@@ -1,12 +1,12 @@
 import { notFound, permanentRedirect } from "next/navigation";
 
-import { iconHref, siteUrl } from "@/lib/config";
+import { iconPanelHref, siteUrl } from "@/lib/config";
 import { getAllIconSlugs, getIconDoc } from "@/lib/icon-detail";
 
 /**
- * Icons used to have a page each at `/icons/{slug}`. The side panel over the
- * grid is now the only icon view, so these URLs 308 to it rather than 404:
- * they are in search indexes, READMEs and the MCP output people have pasted.
+ * On blode.co, the blode-co app serves the icon pages, so a request only gets
+ * here for an icon that app does not have yet. It 308s to the panel over the
+ * grid rather than to `iconHref`, which would be this same URL.
  *
  * Prerendered so the redirect is a cache read. The 404 still comes from the
  * page, because this route sits at the zone root and would otherwise redirect
@@ -31,5 +31,5 @@ export default async function IconRedirect({
   // `/`: `/?icon=` becomes `/icons/?icon=` and costs a trailing-slash hop,
   // and `/icons?icon=` becomes `/icons/icons?icon=`. A bare `?icon=` resolves
   // against this URL and loops. A full URL is left alone, so this is one hop.
-  permanentRedirect(new URL(iconHref(slug), siteUrl).href);
+  permanentRedirect(new URL(iconPanelHref(slug), siteUrl).href);
 }
